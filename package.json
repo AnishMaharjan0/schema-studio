@@ -1,0 +1,11 @@
+{
+  "name": "schema-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome extension that detects the page type from the URL and builds JSON-LD.",
+  "scripts": {
+    "test": "node tests/engine.test.mjs",
+    "test:ui": "node tests/ui.smoke.mjs"
+  }
+}
