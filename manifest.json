@@ -3,7 +3,7 @@
   "name": "Schema Studio — JSON-LD Builder",
   "short_name": "Schema Studio",
   "version": "1.0.0",
-  "description": "Detects the page type from the URL and builds production-ready JSON-LD for homepage, service, location, recipe and product pages.",
+  "description": "Detects the page type from the URL and builds complete, linked JSON-LD schema graphs for homepage, service, location, recipe and product pages.",
   "permissions": ["storage", "scripting", "tabs", "activeTab"],
   "host_permissions": ["http://*/*", "https://*/*"],
   "action": {
