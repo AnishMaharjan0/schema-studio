@@ -247,13 +247,15 @@ export function validateSchema(schema, type, ctx) {
   );
 
   const alt = list(main.alternateName);
-  push(
-    "alternateName",
-    "Keyword variants supplied",
-    alt.length >= 3 ? "pass" : alt.length ? "warn" : "warn",
-    alt.length ? `${alt.length} alternate name(s)` : "Add 3–15 query variants",
-    "Content"
-  );
+  if (type !== "recipe") {
+    push(
+      "alternateName",
+      "Keyword variants supplied",
+      alt.length >= 3 ? "pass" : "warn",
+      alt.length ? `${alt.length} alternate name(s)` : "Add 3–15 query variants",
+      "Content"
+    );
+  }
 
   const topicCount = countTopics(
     has(webpage, "about"),
@@ -368,11 +370,13 @@ export function validateSchema(schema, type, ctx) {
       main.areaServed ? "Present" : "Add cities / postal codes",
       "Business facts"
     );
+    const catalogCount =
+      list(has(main, "hasOfferCatalog.itemListElement")).length || list(main.makesOffer).length;
     push(
       "catalog",
       "Service catalogue exposed",
-      list(has(main, "hasOfferCatalog.itemListElement")).length >= 2 ? "pass" : has(main, "hasOfferCatalog") ? "warn" : "warn",
-      `${list(has(main, "hasOfferCatalog.itemListElement")).length} service(s)`,
+      catalogCount >= 2 ? "pass" : catalogCount ? "warn" : "warn",
+      `${catalogCount} service(s)`,
       "Business facts"
     );
     if (type === "homepage") {
@@ -385,7 +389,8 @@ export function validateSchema(schema, type, ctx) {
       );
     }
     if (type === "location") {
-      const city = main.areaServed && main.areaServed.name;
+      const area = resolve(schema, main.areaServed);
+      const city = area && area.name;
       push(
         "areaServed-city",
         "areaServed names the page city",

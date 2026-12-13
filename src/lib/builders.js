@@ -366,13 +366,13 @@ function topicNames(topics) {
   return unique((topics || []).map((topic) => topic && topic.name));
 }
 
-function keywordList(ctx, profile, extra) {
+function keywordList(ctx, profile, extra, options = {}) {
   const list = unique([
     ...toList(ctx.keywords),
     ...(extra || []),
   ]);
   if (list.length) return list;
-  return unique(profile.business.alternateNames || []);
+  return options.business === false ? [] : unique(profile.business.alternateNames || []);
 }
 
 function offerCatalogNode(profile, options = {}) {
@@ -625,6 +625,7 @@ export function buildHomepage(profile, ctx) {
   const business = businessNode(profile, ctx, {
     includeRating: ctx.includeRating,
     ratingName: b.name,
+    alternateName: keywordList(ctx, profile),
     mainEntityOfPage: { "@id": ids.webpage(ctx) },
     areaServed: serviceAreaNodes(profile),
     hasOfferCatalog: offerCatalogNode(profile),
@@ -1117,6 +1118,7 @@ export function buildRecipe(profile, ctx) {
     "@type": "Recipe",
     "@id": ids.recipe(ctx),
     name,
+    alternateName: keywordList(ctx, profile, [], { business: false }),
     url: ctx.url,
     description: ctx.seoDescription || "",
     image: contentImages(ctx, profile),
@@ -1354,7 +1356,7 @@ export function buildProduct(profile, ctx) {
     "@type": "Product",
     "@id": ids.product(ctx),
     name,
-    alternateName: keywordList(ctx, profile),
+    alternateName: keywordList(ctx, profile, [], { business: false }),
     description: ctx.seoDescription || "",
     image: contentImages(ctx, profile),
     sku: String(ctx.sku || "").trim() || undefined,
