@@ -42,19 +42,7 @@ Signals are scored and the winner is shown with its confidence and the signals t
 
 ---
 
-## The five page types
-
-Each builder mirrors one of the reference implementations this project was based on, then folds it into one `@graph`.
-
-| Type | Emits | Pattern source |
-| --- | --- | --- |
-| **Homepage** | `LocalBusiness` + `WebSite` + `WebPage`, `identifier` (kgmid), `areaServed` with postal-code `GeoShape` + city entities, `hasOfferCatalog`, founders, credential, hours, `about` / `mentions` / `additionalType` topic graph | Optimum HR / Right Step Flooring homepage docs |
-| **Service** | `Service` + provider `LocalBusiness` + `WebSite` + `WebPage` + `BreadcrumbList`, `alternateName` query variants, `areaServed`, `availableChannel`, `termsOfService`, topic graph, optional `FAQPage` | Payroll service page doc |
-| **Location** | Branch `LocalBusiness` + parent business node + `City` (address + geo + `sameAs` + `hasMap`) + `WebSite` + `WebPage` + `BreadcrumbList`, `branchOf`, `makesOffer` → `Service`, hub-city → page-city alternate names, optional `FAQPage` | Right Step Flooring location doc |
-| **Recipe** | `Recipe` + `HowToStep` / `HowToSection` nodes, ISO 8601 times with category fallbacks, ingredient list, `NutritionInformation`, `suitableForDiet`, author + publisher + `WebSite` + `WebPage` + breadcrumb, optional `FAQPage` | Dynamic Recipe doc |
-| **Product** | `Product` + `Offer` (price, currency, availability, `priceValidUntil`), shipping/returns (when configured), first-class `color` / `material` / `size` / `pattern` / `weight`, `additionalProperty`, brand/SKU/MPN/GTIN, `ItemPage` + breadcrumb, optional `FAQPage` | Peter Augustus product doc |
-
-### The shared `@graph`
+## The shared `@graph`
 
 - **One business node.** Pages reference `#business` instead of duplicating NAP, hours and `sameAs` five times.
 - **`WebSite` + `WebPage`.** `publisher`, `isPartOf`, `mainEntity` and `breadcrumb` all resolve inside the same graph — no dangling `@id`s.
